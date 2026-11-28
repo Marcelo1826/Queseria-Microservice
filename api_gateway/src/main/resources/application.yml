@@ -9,153 +9,155 @@ spring:
     name: api-gateway
   cloud:
     gateway:
-      globalcors:
-        add-to-simple-url-handler-mapping: true
-        cors-configurations:
-          '[/**]':
-            allowedOrigins: "http://localhost:3000"
-            allowedMethods:
-              - GET
-              - POST
-              - PUT
-              - DELETE
-              - OPTIONS
-            allowedHeaders: "*"
+      server:
+        webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "http://localhost:3000"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
 
-      discovery:
-        locator:
-          enabled: false
+          discovery:
+            locator:
+              enabled: false
 
-      routes:
+          routes:
 
-        # SERVICIO CLIENTES
-        - id: clientes-docs
-          uri: http://localhost:8081
-          predicates:
-            - Path=/api/v1/clientes/v3/api-docs
+            # SERVICIO CLIENTES
+            - id: clientes-docs
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/clientes/v3/api-docs
 
-        - id: cliente-service
-          uri: http://localhost:8081
-          predicates:
-            - Path=/api/v1/cliente/**
-          filters:
-            - AuthenticationFilter
+            - id: cliente-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/cliente/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO PRODUCTOS
-        - id: productos-docs
-          uri: http://localhost:8082
-          predicates:
-            - Path=/api/v1/productos/v3/api-docs
+            # SERVICIO PRODUCTOS
+            - id: productos-docs
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/v1/productos/v3/api-docs
 
-        - id: producto-service
-          uri: http://localhost:8082
-          predicates:
-            - Path=/api/v1/producto/**
-          filters:
-            - AuthenticationFilter
+            - id: producto-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/v1/producto/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO INVENTARIO
-        - id: inventarios-docs
-          uri: http://localhost:8083
-          predicates:
-            - Path=/api/v1/inventarios/v3/api-docs
+            # SERVICIO INVENTARIO
+            - id: inventarios-docs
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/v1/inventarios/v3/api-docs
 
-        - id: inventario-service
-          uri: http://localhost:8083
-          predicates:
-            - Path=/api/v1/inventarios/**
-          filters:
-            - AuthenticationFilter
+            - id: inventario-service
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/v1/inventarios/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO PEDIDOS
-        - id: pedidos-docs
-          uri: http://localhost:8084
-          predicates:
-            - Path=/api/v1/pedidos/v3/api-docs
+            # SERVICIO PEDIDOS
+            - id: pedidos-docs
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/v1/pedidos/v3/api-docs
 
-        - id: pedido-service
-          uri: http://localhost:8084
-          predicates:
-            - Path=/api/v1/pedidos/**
-          filters:
-            - AuthenticationFilter
+            - id: pedido-service
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/v1/pedidos/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO DETALLES
-        - id: detalles-docs
-          uri: http://localhost:8085
-          predicates:
-            - Path=/api/v1/detalles/v3/api-docs
+            # SERVICIO DETALLES
+            - id: detalles-docs
+              uri: http://localhost:8085
+              predicates:
+                - Path=/api/v1/detalles/v3/api-docs
 
-        - id: detalle-service
-          uri: http://localhost:8085
-          predicates:
-            - Path=/api/v1/detalle/**
-          filters:
-            - AuthenticationFilter
+            - id: detalle-service
+              uri: http://localhost:8085
+              predicates:
+                - Path=/api/v1/detalle/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO PRECIOS
-        - id: precios-docs
-          uri: http://localhost:8089
-          predicates:
-            - Path=/api/v1/precios/v3/api-docs
+            # SERVICIO PRECIOS
+            - id: precios-docs
+              uri: http://localhost:8089
+              predicates:
+                - Path=/api/v1/precios/v3/api-docs
 
-        - id: precios-service
-          uri: http://localhost:8089
-          predicates:
-            - Path=/api/v1/precios/**
-          filters:
-            - AuthenticationFilter
+            - id: precios-service
+              uri: http://localhost:8089
+              predicates:
+                - Path=/api/v1/precios/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO PAGOS
-        - id: pagos-docs
-          uri: http://localhost:8091
-          predicates:
-            - Path=/api/v1/pagos/v3/api-docs
+            # SERVICIO PAGOS
+            - id: pagos-docs
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/v1/pagos/v3/api-docs
 
-        - id: pagos-service
-          uri: http://localhost:8091
-          predicates:
-            - Path=/api/v1/pagos/**
-          filters:
-            - AuthenticationFilter
+            - id: pagos-service
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/v1/pagos/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO NOTIFICACIONES
-        - id: notificacion-docs
-          uri: http://localhost:8092
-          predicates:
-            - Path=/api/v1/notificaciones/v3/api-docs
+            # SERVICIO NOTIFICACIONES
+            - id: notificacion-docs
+              uri: http://localhost:8092
+              predicates:
+                - Path=/api/v1/notificaciones/v3/api-docs
 
-        - id: notificacion-service
-          uri: http://localhost:8092
-          predicates:
-            - Path=/api/v1/notificaciones/**
-          filters:
-            - AuthenticationFilter
+            - id: notificacion-service
+              uri: http://localhost:8092
+              predicates:
+                - Path=/api/v1/notificaciones/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO FACTURAS
-        - id: factura-docs
-          uri: http://localhost:8093
-          predicates:
-            - Path=/api/v1/facturas/v3/api-docs
+            # SERVICIO FACTURAS
+            - id: factura-docs
+              uri: http://localhost:8093
+              predicates:
+                - Path=/api/v1/facturas/v3/api-docs
 
-        - id: factura-service
-          uri: http://localhost:8093
-          predicates:
-            - Path=/api/v1/facturas/**
-          filters:
-            - AuthenticationFilter
+            - id: factura-service
+              uri: http://localhost:8093
+              predicates:
+                - Path=/api/v1/facturas/**
+              filters:
+                - AuthenticationFilter
 
-        # SERVICIO AUTENTICACION
-        - id: auth-docs
-          uri: http://localhost:8094
-          predicates:
-            - Path=/auth/v3/api-docs
+            # SERVICIO AUTENTICACION
+            - id: auth-docs
+              uri: http://localhost:8094
+              predicates:
+                - Path=/auth/v3/api-docs
 
-        - id: auth-service
-          uri: http://localhost:8094
-          predicates:
-            - Path=/auth/login,/auth/registrar
-            - Method=POST
+            - id: auth-service
+              uri: http://localhost:8094
+              predicates:
+                - Path=/auth/login,/auth/registrar
+                - Method=POST
 
 eureka:
   client:
@@ -189,4 +191,4 @@ springdoc:
 logging:
   level:
     org.springframework.cloud.gateway: INFO
-    org.springframework.http.server.reactive: INFO
+    org.springframework.web.reactive: INFO
