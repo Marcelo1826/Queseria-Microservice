@@ -11,7 +11,6 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
@@ -38,7 +37,8 @@ CREATE TABLE `roles` (
 
 INSERT INTO `roles` (`id`, `nombre_rol`) VALUES
 (2, 'ADMINISTRADOR'),
-(1, 'CLIENTE');
+(1, 'CLIENTE'),
+(3, 'VENDEDOR');
 
 -- --------------------------------------------------------
 
@@ -87,23 +87,26 @@ INSERT INTO `usuario_roles` (`usuario_id`, `rol_id`) VALUES
 --
 
 --
--- Indices de la tabla `roles`
+-- Índices de la tabla `roles`
 --
+
 ALTER TABLE `roles`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `nombre_rol` (`nombre_rol`);
 
 --
--- Indices de la tabla `usuarios`
+-- Índices de la tabla `usuarios`
 --
+
 ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `nombre_usuario` (`nombre_usuario`),
   ADD UNIQUE KEY `correo` (`correo`);
 
 --
--- Indices de la tabla `usuario_roles`
+-- Índices de la tabla `usuario_roles`
 --
+
 ALTER TABLE `usuario_roles`
   ADD PRIMARY KEY (`usuario_id`,`rol_id`),
   ADD KEY `rol_id` (`rol_id`);
@@ -115,12 +118,14 @@ ALTER TABLE `usuario_roles`
 --
 -- AUTO_INCREMENT de la tabla `roles`
 --
+
 ALTER TABLE `roles`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
+
 ALTER TABLE `usuarios`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
@@ -131,9 +136,11 @@ ALTER TABLE `usuarios`
 --
 -- Filtros para la tabla `usuario_roles`
 --
+
 ALTER TABLE `usuario_roles`
   ADD CONSTRAINT `usuario_roles_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`),
   ADD CONSTRAINT `usuario_roles_ibfk_2` FOREIGN KEY (`rol_id`) REFERENCES `roles` (`id`);
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
