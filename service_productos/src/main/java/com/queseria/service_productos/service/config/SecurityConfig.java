@@ -1,4 +1,4 @@
-package com.queseria.service_productos.config;
+package com.queseria.service_productos.service.config;
 
 import java.nio.charset.StandardCharsets;
 

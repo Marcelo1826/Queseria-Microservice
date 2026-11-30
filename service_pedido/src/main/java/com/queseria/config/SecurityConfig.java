@@ -1,4 +1,4 @@
-package com.queseria.service_pedido.config;
+package com.queseria.config;
 
 import java.nio.charset.StandardCharsets;
 import javax.crypto.spec.SecretKeySpec;
