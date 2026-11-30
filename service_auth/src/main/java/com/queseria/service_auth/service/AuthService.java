@@ -5,14 +5,12 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 
 import java.nio.charset.StandardCharsets;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-// IMPORTANTE: Asegúrate de importar la anotación de Spring
 import org.springframework.transaction.annotation.Transactional;
 
 import com.queseria.service_auth.dto.AuthRequest;
@@ -26,16 +24,19 @@ public class AuthService {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
-    @Autowired 
+
+    @Autowired
     private RolRepository rolRepository;
-    
+
     @org.springframework.beans.factory.annotation.Value("${jwt.secret}")
     private String secreto;
-    
+
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Transactional
     public String registrar(AuthRequest request) {
+
         if (usuarioRepository.findByNombreUsuario(request.getNombreUsuario()).isPresent()) {
             throw new RuntimeException("El nombre de usuario ya existe.");
         }
@@ -45,25 +46,20 @@ public class AuthService {
         nuevoUsuario.setCorreo(request.getCorreo());
         nuevoUsuario.setContrasena(passwordEncoder.encode(request.getContrasena()));
 
-        if (request.getRoles() == null || request.getRoles().isEmpty()) {
-            Rol rolPorDefecto = rolRepository.findByNombreRol("CLIENTE")
-                    .orElseThrow(() -> new RuntimeException("Error: El rol CLIENTE no existe en la DB."));
-            nuevoUsuario.getRoles().add(rolPorDefecto);
-        } else {
-            for (String nombreRol : request.getRoles()) {
-                Rol rolEncontrado = rolRepository.findByNombreRol(nombreRol.toUpperCase())
-                        .orElseThrow(() -> new RuntimeException("Error: El rol " + nombreRol + " no existe en la DB."));
-                nuevoUsuario.getRoles().add(rolEncontrado);
-            }
-        }
+        // Por seguridad, el registro público solo asigna el rol CLIENTE.
+        Rol rolPorDefecto = rolRepository.findByNombreRol("CLIENTE")
+                .orElseThrow(() -> new RuntimeException("Error: El rol CLIENTE no existe en la DB."));
+
+        nuevoUsuario.getRoles().add(rolPorDefecto);
 
         usuarioRepository.save(nuevoUsuario);
+
         return "Usuario Registrado";
     }
 
     @Transactional(readOnly = true)
     public String login(String nombreUsuario, String contrasena) {
-    
+
         // 1. Buscar al usuario
         Usuario usuario = usuarioRepository.findByNombreUsuario(nombreUsuario)
                 .orElseThrow(() -> new RuntimeException("Credenciales inválidas"));
@@ -73,21 +69,22 @@ public class AuthService {
             throw new RuntimeException("Credenciales inválidas");
         }
 
+        // 3. Obtener los roles del usuario
         List<String> rolesList = usuario.getRoles().stream()
                 .map(rol -> rol.getNombreRol())
                 .collect(Collectors.toList());
 
         // 4. Configurar fechas
         java.util.Date ahora = new java.util.Date();
-        java.util.Date expiracion = new java.util.Date(ahora.getTime() + 86400000); 
+        java.util.Date expiracion = new java.util.Date(ahora.getTime() + 86400000);
 
         // 5. Generar el Token con los roles de la Base de Datos
         return Jwts.builder()
-                .setSubject(usuario.getNombreUsuario()) 
+                .setSubject(usuario.getNombreUsuario())
                 .claim("roles", rolesList)
-                .setIssuedAt(ahora)                    
-                .setExpiration(expiracion)              
-                .signWith(Keys.hmacShaKeyFor(secreto.getBytes(StandardCharsets.UTF_8)), SignatureAlgorithm.HS256) 
+                .setIssuedAt(ahora)
+                .setExpiration(expiracion)
+                .signWith(Keys.hmacShaKeyFor(secreto.getBytes(StandardCharsets.UTF_8)), SignatureAlgorithm.HS256)
                 .compact();
     }
 }

@@ -2,131 +2,162 @@ server:
   port: 9090
 
 jwt:
-  secret: "493358340235739058340598340598340598340598340598"
+  secret: ${JWT_SECRET:ClaveSecretaSuperSeguraParaQueseriaMaipu2026JWT!}
 
 spring:
   application:
     name: api-gateway
   cloud:
     gateway:
-      globalcors:
-        cors-configurations:
-          '[/**]':
-            allowedOrigins: "http://localhost:3000"
-            allowedMethods:
-              - GET
-              - POST
-              - PUT
-              - DELETE
-              - OPTIONS
-            allowedHeaders: "*"
-      discovery:
-        locator:
-          enabled: true
-      routes:
+      server:
+        webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "http://localhost:3000"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
 
-        - id: cliente-service
-          uri: http://localhost:8081
-          predicates:
-            - Path=/api/v1/cliente/**
-          filters:
-            - AuthenticationFilter
+          discovery:
+            locator:
+              enabled: false
 
-        - id: clientes-docs
-          uri: http://localhost:8081
-          predicates:
-            - Path=/api/v1/clientes/v3/api-docs
+          routes:
 
-        - id: producto-service
-          uri: http://localhost:8082
-          predicates:
-            - Path=/api/v1/producto/**
+            # SERVICIO CLIENTES
+            - id: clientes-docs
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/clientes/v3/api-docs
 
-        - id: productos-docs
-          uri: http://localhost:8082
-          predicates:
-            - Path=/api/v1/productos/v3/api-docs
+            - id: cliente-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/cliente/**
+              filters:
+                - AuthenticationFilter
 
-        - id: inventario-service
-          uri: http://localhost:8083
-          predicates:
-            - Path=/api/v1/inventarios/**
+            # SERVICIO PRODUCTOS
+            - id: productos-docs
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/v1/productos/v3/api-docs
 
-        - id: inventarios-docs
-          uri: http://localhost:8083
-          predicates:
-            - Path=/api/v1/inventarios/v3/api-docs
+            - id: producto-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/v1/producto/**
+              filters:
+                - AuthenticationFilter
 
-        - id: pedido-service
-          uri: http://localhost:8084
-          predicates:
-            - Path=/api/v1/pedidos/**
+            # SERVICIO INVENTARIO
+            - id: inventarios-docs
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/v1/inventarios/v3/api-docs
 
-        - id: pedidos-docs
-          uri: http://localhost:8084
-          predicates:
-            - Path=/api/v1/pedidos/v3/api-docs
+            - id: inventario-service
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/v1/inventarios/**
+              filters:
+                - AuthenticationFilter
 
-        - id: detalle-service
-          uri: http://localhost:8085
-          predicates:
-            - Path=/api/v1/detalle/**
+            # SERVICIO PEDIDOS
+            - id: pedidos-docs
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/v1/pedidos/v3/api-docs
 
-        - id: detalles-docs
-          uri: http://localhost:8085
-          predicates:
-            - Path=/api/v1/detalles/v3/api-docs
+            - id: pedido-service
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/v1/pedidos/**
+              filters:
+                - AuthenticationFilter
 
-        - id: precios-service
-          uri: http://localhost:8089
-          predicates:
-            - Path=/api/v1/precios/**
+            # SERVICIO DETALLES
+            - id: detalles-docs
+              uri: http://localhost:8085
+              predicates:
+                - Path=/api/v1/detalles/v3/api-docs
 
-        - id: precios-docs
-          uri: http://localhost:8089
-          predicates:
-            - Path=/api/v1/precios/v3/api-docs
-        
-        - id: pagos-service
-          uri: http://localhost:8091
-          predicates:
-            - Path=/api/v1/pagos/**
+            - id: detalle-service
+              uri: http://localhost:8085
+              predicates:
+                - Path=/api/v1/detalle/**
+              filters:
+                - AuthenticationFilter
 
-        - id: pagos-docs
-          uri: http://localhost:8091
-          predicates:
-            - Path=/api/v1/pagos/v3/api-docs
+            # SERVICIO PRECIOS
+            - id: precios-docs
+              uri: http://localhost:8089
+              predicates:
+                - Path=/api/v1/precios/v3/api-docs
 
-        - id: notificacion-service
-          uri: http://localhost:8092
-          predicates:
-            - Path=/api/v1/notificaciones/**
+            - id: precios-service
+              uri: http://localhost:8089
+              predicates:
+                - Path=/api/v1/precios/**
+              filters:
+                - AuthenticationFilter
 
-        - id: notificacion-docs
-          uri: http://localhost:8092
-          predicates:
-            - Path=/api/v1/notificaciones/v3/api-docs
-        
-        - id: factura-service
-          uri: http://localhost:8093
-          predicates:
-            - Path=/api/v1/facturas/**
+            # SERVICIO PAGOS
+            - id: pagos-docs
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/v1/pagos/v3/api-docs
 
-        - id: factura-docs
-          uri: http://localhost:8093
-          predicates:
-            - Path=/api/v1/facturas/v3/api-docs
-        
-        - id: auth-service
-          uri: http://localhost:8094
-          predicates:
-            - Path=/auth/**
+            - id: pagos-service
+              uri: http://localhost:8091
+              predicates:
+                - Path=/api/v1/pagos/**
+              filters:
+                - AuthenticationFilter
 
-        - id: auth-docs
-          uri: http://localhost:8094
-          predicates:
-            - Path=/auth/v3/api-docs
+            # SERVICIO NOTIFICACIONES
+            - id: notificacion-docs
+              uri: http://localhost:8092
+              predicates:
+                - Path=/api/v1/notificaciones/v3/api-docs
 
+            - id: notificacion-service
+              uri: http://localhost:8092
+              predicates:
+                - Path=/api/v1/notificaciones/**
+              filters:
+                - AuthenticationFilter
+
+            # SERVICIO FACTURAS
+            - id: factura-docs
+              uri: http://localhost:8093
+              predicates:
+                - Path=/api/v1/facturas/v3/api-docs
+
+            - id: factura-service
+              uri: http://localhost:8093
+              predicates:
+                - Path=/api/v1/facturas/**
+              filters:
+                - AuthenticationFilter
+
+            # SERVICIO AUTENTICACION
+            - id: auth-docs
+              uri: http://localhost:8094
+              predicates:
+                - Path=/auth/v3/api-docs
+
+            - id: auth-service
+              uri: http://localhost:8094
+              predicates:
+                - Path=/auth/login,/auth/registrar
+                - Method=POST
 
 eureka:
   client:
@@ -159,5 +190,5 @@ springdoc:
 
 logging:
   level:
-    org.springframework.cloud.gateway: TRACE
-    org.springframework.http.server.reactive: DEBUG
+    org.springframework.cloud.gateway: INFO
+    org.springframework.web.reactive: INFO

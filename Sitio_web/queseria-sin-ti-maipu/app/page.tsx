@@ -20,48 +20,76 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div style={{ padding: "2rem", fontFamily: "sans-serif", textAlign: "center" }}>
-      <h1 style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🧀 Quesería Sin Ti Maipú</h1>
-      <p style={{ color: "#666", marginBottom: "1.5rem" }}>Los mejores quesos directo a tu mesa</p>
-
-      <Link
-        href="/quesos"
+    <div>
+      {/* Sección Principal (Hero) */}
+      <section
+        className="py-5 text-center border-bottom border-secondary"
         style={{
-          backgroundColor: "#2563eb",
-          color: "#fff",
-          padding: "0.6rem 1.2rem",
-          borderRadius: "6px",
-          textDecoration: "none",
-          fontWeight: "bold",
+          background:
+            "radial-gradient(circle at top, rgba(255, 193, 7, 0.15) 0%, rgba(18, 18, 18, 1) 75%)",
         }}
       >
-        Ver Catálogo Completo
-      </Link>
-
-      <h2 style={{ marginTop: "3rem", fontSize: "1.25rem" }}>Destacados</h2>
-
-      <div style={{ display: "flex", justifyContent: "center", gap: "1rem", marginTop: "1rem", flexWrap: "wrap" }}>
-        {destacados.map((q) => (
-          <div
-            key={q.id}
-            style={{
-              border: "1px solid #ddd",
-              borderRadius: "8px",
-              padding: "1rem",
-              width: "180px",
-              textAlign: "left",
-            }}
+        <div className="container py-4">
+          <span className="badge rounded-pill bg-warning text-dark fw-semibold px-3 py-2 mb-3">
+            Quesería Artesanal
+          </span>
+          <h1 className="display-4 fw-bold text-white mb-3">
+            🧀 Quesería <span className="text-warning">Sin Ti</span> Maipú
+          </h1>
+          <p
+            className="lead text-secondary mx-auto mb-4"
+            style={{ maxWidth: "520px" }}
           >
-            <strong>{q.nombre}</strong>
-            <p style={{ color: "#2563eb", fontWeight: "bold", margin: "0.5rem 0" }}>
-              ${q.precio?.toLocaleString("es-CL")}
-            </p>
-            <Link href={`/quesos/${q.id}`} style={{ fontSize: "0.85rem", color: "#666" }}>
-              Ver más →
-            </Link>
-          </div>
-        ))}
-      </div>
+            Los mejores quesos directo a tu mesa, seleccionados con calidad y
+            frescura.
+          </p>
+          <Link
+            href="/quesos"
+            className="btn btn-warning btn-lg fw-bold px-4 shadow-sm"
+          >
+            Ver Catálogo Completo
+          </Link>
+        </div>
+      </section>
+
+      {/* Sección Destacados */}
+      <section className="container py-5">
+        <div className="text-center mb-4">
+          <h2 className="fw-bold text-white mb-1">Productos Destacados</h2>
+          <p className="text-secondary small">
+            Nuestras recomendaciones para ti
+          </p>
+        </div>
+
+        <div className="row justify-content-center g-4">
+          {destacados.map((q) => (
+            <div key={q.id} className="col-12 col-sm-6 col-md-4 col-lg-3">
+              <div className="card bg-black text-light border-secondary h-100 shadow rounded-4">
+                <div className="card-body d-flex flex-column justify-content-between p-4">
+                  <div>
+                    <span className="badge bg-dark text-warning border border-warning mb-2">
+                      Destacado
+                    </span>
+                    <h5 className="fw-bold text-white mt-1 mb-3">{q.nombre}</h5>
+                  </div>
+
+                  <div>
+                    <p className="fs-4 fw-bold text-warning mb-3 pt-2 border-top border-secondary">
+                      ${q.precio?.toLocaleString("es-CL")}
+                    </p>
+                    <Link
+                      href={`/quesos/${q.id}`}
+                      className="btn btn-outline-warning w-100 btn-sm fw-semibold"
+                    >
+                      Ver más →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
