@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -33,11 +34,20 @@ export default function LoginPage() {
         return;
       }
 
-      // Guarda el token JWT y decodifica usuario y roles
-      loginSession(respuestaTexto, nombreUsuario);
-      router.push("/quesos");
+      // Guarda la sesión y obtiene los roles del JWT
+      const session = loginSession(respuestaTexto, nombreUsuario);
+
+      // Redirección según el rol
+      if (session.roles.includes("ADMINISTRADOR")) {
+        router.replace("/admin");
+      } else if (session.roles.includes("VENDEDOR")) {
+        router.replace("/logistica");
+      } else {
+        router.replace("/");
+      }
+
     } catch {
-      setError("Error de conexión con el servidor");
+      setError("No se pudo iniciar sesión. Verifica la conexión y la validez del token.");
     }
   };
 
@@ -46,10 +56,17 @@ export default function LoginPage() {
       <div className="row justify-content-center">
         <div className="col-12 col-md-5">
           <div className="card bg-black text-white border-secondary p-4">
-            <h2 className="text-warning mb-4 text-center">Iniciar Sesión</h2>
+
+            <h2 className="text-warning mb-4 text-center">
+              Iniciar Sesión
+            </h2>
+
             <form onSubmit={handleSubmit}>
               <div className="mb-3">
-                <label className="form-label">Nombre de usuario</label>
+                <label className="form-label">
+                  Nombre de usuario
+                </label>
+
                 <input
                   type="text"
                   className="form-control bg-dark text-white border-secondary"
@@ -58,8 +75,12 @@ export default function LoginPage() {
                   required
                 />
               </div>
+
               <div className="mb-3">
-                <label className="form-label">Contraseña</label>
+                <label className="form-label">
+                  Contraseña
+                </label>
+
                 <input
                   type="password"
                   className="form-control bg-dark text-white border-secondary"
@@ -69,18 +90,25 @@ export default function LoginPage() {
                 />
               </div>
 
-              {error && <p className="text-danger small">{error}</p>}
+              {error && (
+                <p className="text-danger small">{error}</p>
+              )}
 
-              <button type="submit" className="btn btn-warning w-100 fw-bold">
+              <button
+                type="submit"
+                className="btn btn-warning w-100 fw-bold"
+              >
                 Ingresar
               </button>
             </form>
+
             <p className="text-secondary text-center mt-3 mb-0">
               ¿No tienes cuenta?{" "}
               <Link href="/register" className="text-warning">
                 Regístrate aquí
               </Link>
             </p>
+
           </div>
         </div>
       </div>
